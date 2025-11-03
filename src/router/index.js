@@ -1,12 +1,19 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
+import Landing from '../views/Landing.vue'
 import Home from '../views/Home.vue'
 
 Vue.use(VueRouter)
 
   const routes = [
   {
-    path: '/:host?/:tab?',
+    path: '/',
+    name: 'Landing',
+    component: Landing,
+    exact: true
+  },
+  {
+    path: '/explore/:host?/:tab?',
     name: 'Home',
     component: Home
   }
