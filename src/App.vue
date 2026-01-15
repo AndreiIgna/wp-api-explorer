@@ -1,7 +1,7 @@
 <template>
   <div id="app">
-    
-    <nav class="navbar navbar-expand-lg fixed-top">
+
+    <nav v-if="$route.name !== 'Landing'" class="navbar navbar-expand-lg fixed-top">
       <router-link to="/" class="navbar-brand">WordPress API explorer</router-link>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">👋 Menu</button>
 
@@ -22,7 +22,7 @@
       </div>
     </nav>
 
-    <div id="content">
+    <div id="content" :class="{'landing-content': $route.name === 'Landing'}">
       <router-view/>
     </div>
 
@@ -34,6 +34,11 @@
 
 #app {
 
+}
+
+#content.landing-content {
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 </style>
